@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <script>
+      // Gracefully prevent: "Uncaught TypeError: Cannot set property fetch of #<Window> which has only a getter"
+      // This happens in sandboxed iframe environments or under certain extension patterns where window.fetch is a read-only getter.
+      (function() {
+        try {
+          const originalFetch = window.fetch;
+          let currentFetch = originalFetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function() {
+              return currentFetch;
+            },
+            set: function(val) {
+              currentFetch = val;
+            },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          console.warn("Failed to sanitize window.fetch descriptor:", e);
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carta Digital | Agência de Webdesign Premium & Conversão</title>
+    <meta name="description" content="Criamos sites modernos, rápidos e estratégicos de alto padrão para empresas que desejam faturar mais e atrair clientes diariamente no Google e WhatsApp." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
